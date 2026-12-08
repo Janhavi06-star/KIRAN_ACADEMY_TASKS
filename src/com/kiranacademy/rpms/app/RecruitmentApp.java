@@ -22,28 +22,23 @@ public class RecruitmentApp {
 
         Scanner sc = new Scanner(System.in);
 
-        while (true) {
+       while (true) {
             System.out.println("\n==================================");
-            System.out.println("Recruitment &\r\n" + //
-                                "Placement Dashboard");
+            System.out.println("Recruitment & Placement Dashboard");
             System.out.println("==================================");
-            System.out.println("1. Browse Candidate\r\n" + //
-                                "Profiles");
-            System.out.println("2. Register New\r\n" + //
-                                "Candidate");
-            System.out.println("3. Explore Available\r\n" + //
-                                "Jobs");
-            System.out.println("4. Submit Job\r\n" + //
-                                "Application");
-            System.out.println("5.Technology-wise\r\n" + //
-                                "Candidate Report");
+            System.out.println("1. Browse Candidate Profiles");
+            System.out.println("2. Register New Candidate");
+            System.out.println("3. Explore Available Jobs");
+            System.out.println("4. Submit Job Application");
+            System.out.println("5. Technology-wise Candidate Report");
             System.out.println("6. Exit Application");
-            System.out.print("Enter Candidate\r\n" + //
-                                "Code ");
+            System.out.print("Select Menu Option: ");
 
-            int choice = Integer.parseInt(sc.nextLine());
+           
 
             try {
+                 int choice = Integer.parseInt(sc.nextLine());
+
                 switch (choice) {
                     case 1:
                         candidateService.getAllCandidates()
@@ -53,8 +48,7 @@ public class RecruitmentApp {
                     case 2:
                         Candidate c = new Candidate();
 
-                        System.out.print("Enter Candidate\r\n" + //
-                                                        "Code ");
+                        System.out.print("Enter Candidate Code: ");
                         c.setCandidateCode(sc.nextLine());
 
                         System.out.print("Enter Full Name: ");
@@ -78,8 +72,7 @@ public class RecruitmentApp {
                         System.out.print("Backlog Count: ");
                         c.setBacklogCount(Integer.parseInt(sc.nextLine()));
 
-                        System.out.print("Enter Primary\r\n" + //
-                                                        "Technology ");
+                        System.out.print("Enter Primary Technology: ");
                         c.setPrimaryTechnology(sc.nextLine());
 
                         c.setProfileStatus("ACTIVE");
@@ -89,7 +82,6 @@ public class RecruitmentApp {
                         System.out.println("Candidate created. ID = " + id);
                         logService.log("Candidate created: " + c.getCandidateCode());
                         break;
-
                     case 3:
                         jobDAO.findOpenJobs().forEach(System.out::println);
                         break;

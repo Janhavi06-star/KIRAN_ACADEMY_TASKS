@@ -1,11 +1,10 @@
 package com.kiranacademy.rpms.dao;
 
+import com.kiranacademy.rpms.model.Application;
+import com.kiranacademy.rpms.util.DBConnection;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.kiranacademy.rpms.model.Application;
-import com.kiranacademy.rpms.util.DBConnection;
 
 public class ApplicationDAOImpl implements ApplicationDAO {
 

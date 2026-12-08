@@ -1,11 +1,10 @@
 package com.kiranacademy.rpms.service;
 
-import java.util.List;
-
 import com.kiranacademy.rpms.dao.CandidateDAO;
 import com.kiranacademy.rpms.exception.CandidateNotFoundException;
 import com.kiranacademy.rpms.model.Candidate;
 import com.kiranacademy.rpms.util.ValidationUtil;
+import java.util.List;
 
 public class CandidateService {
 
@@ -16,6 +15,9 @@ public class CandidateService {
     }
 
     public int addCandidate(Candidate candidate) {
+        if (candidate == null || candidate.getFullName() == null || candidate.getFullName().trim().isEmpty())
+            throw new IllegalArgumentException("Full name cannot be blank");
+
         if (!ValidationUtil.isValidEmail(candidate.getEmail()))
             throw new IllegalArgumentException("Invalid email");
 
