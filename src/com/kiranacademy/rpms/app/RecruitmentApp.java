@@ -1,10 +1,9 @@
 package com.kiranacademy.rpms.app;
 
-import java.util.Scanner;
-
 import com.kiranacademy.rpms.dao.*;
 import com.kiranacademy.rpms.model.Candidate;
 import com.kiranacademy.rpms.service.*;
+import java.util.Scanner;
 
 public class RecruitmentApp {
 
@@ -25,15 +24,22 @@ public class RecruitmentApp {
 
         while (true) {
             System.out.println("\n==================================");
-            System.out.println("RECRUITMENT & PLACEMENT SYSTEM");
+            System.out.println("Recruitment &\r\n" + //
+                                "Placement Dashboard");
             System.out.println("==================================");
-            System.out.println("1. View Candidates");
-            System.out.println("2. Add Candidate");
-            System.out.println("3. View Open Jobs");
-            System.out.println("4. Apply for Job");
-            System.out.println("5. Candidate Technology Report");
-            System.out.println("6. Exit");
-            System.out.print("Enter Choice: ");
+            System.out.println("1. Browse Candidate\r\n" + //
+                                "Profiles");
+            System.out.println("2. Register New\r\n" + //
+                                "Candidate");
+            System.out.println("3. Explore Available\r\n" + //
+                                "Jobs");
+            System.out.println("4. Submit Job\r\n" + //
+                                "Application");
+            System.out.println("5.Technology-wise\r\n" + //
+                                "Candidate Report");
+            System.out.println("6. Exit Application");
+            System.out.print("Enter Candidate\r\n" + //
+                                "Code ");
 
             int choice = Integer.parseInt(sc.nextLine());
 
@@ -47,10 +53,11 @@ public class RecruitmentApp {
                     case 2:
                         Candidate c = new Candidate();
 
-                        System.out.print("Candidate Code: ");
+                        System.out.print("Enter Candidate\r\n" + //
+                                                        "Code ");
                         c.setCandidateCode(sc.nextLine());
 
-                        System.out.print("Full Name: ");
+                        System.out.print("Enter Full Name: ");
                         c.setFullName(sc.nextLine());
 
                         System.out.print("Email: ");
@@ -71,7 +78,8 @@ public class RecruitmentApp {
                         System.out.print("Backlog Count: ");
                         c.setBacklogCount(Integer.parseInt(sc.nextLine()));
 
-                        System.out.print("Primary Technology: ");
+                        System.out.print("Enter Primary\r\n" + //
+                                                        "Technology ");
                         c.setPrimaryTechnology(sc.nextLine());
 
                         c.setProfileStatus("ACTIVE");
